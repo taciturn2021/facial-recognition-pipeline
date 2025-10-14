@@ -7,6 +7,7 @@ Facial Recognition Embedding Generator for Attendance System
   - `dataset/person_name_2/*.jpg|png|jpeg`
 - `scripts/`
   - `generate_embeddings.py`: embedding pipeline (OpenCV DNN + MobileNetV2)
+  - `test_recognition.py`: test single image or webcam recognition
   - `detector/`
     - `deploy.prototxt`
     - `res10_300x300_ssd_iter_140000.caffemodel`
@@ -57,3 +58,29 @@ tensorflowjs_converter --input_format=keras --output_format=tfjs_layers_model ar
 ```
 
 This produces `web_model/model.json` and weight shards, ready to load in TensorFlow.js.
+
+### Test the model (single image or webcam)
+
+After generating embeddings and saving the model, you can test recognition locally.
+
+Single image test:
+
+```bash
+python scripts/test_recognition.py --image "./dataset/Abdullah/Abdullah - 1.jpeg" \
+  --embeddings ./artifacts/face_embeddings.json \
+  --model ./artifacts/feature_extractor.h5 \
+  --detector_dir ./scripts/detector --confidence 0.5 --threshold 0.6
+```
+
+Webcam demo (press `q` to quit):
+
+```bash
+python scripts/test_recognition.py --webcam \
+  --embeddings ./artifacts/face_embeddings.json \
+  --model ./artifacts/feature_extractor.h5 \
+  --detector_dir ./scripts/detector --confidence 0.5 --threshold 0.6
+```
+
+Notes:
+- `--threshold` is cosine similarity on normalized embeddings; start around 0.6–0.75.
+- If faces are missed, try lowering `--confidence` (e.g., 0.4) or providing clearer images.
