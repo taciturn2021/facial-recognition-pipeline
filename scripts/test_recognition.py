@@ -23,12 +23,16 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 import cv2
 import numpy as np
+
+# Force macOS to show camera authorization prompt
+os.environ['OPENCV_AVFOUNDATION_SKIP_AUTH'] = '0'
 
 try:
     import tensorflow as tf
