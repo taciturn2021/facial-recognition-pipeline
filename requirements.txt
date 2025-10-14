@@ -1,5 +1,7 @@
-torch>=1.12.0
-torchvision>=0.13.0
+torch
+torchvision
 pyyaml
 numpy
 opencv-python
+tensorflow
+tensorflowjs

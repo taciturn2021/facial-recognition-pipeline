@@ -1,23 +1,59 @@
-Face recognition model for image-based attendance system.
+Facial Recognition Embedding Generator for Attendance System
 
-Structure:
+### Project structure (updated)
 
-- src/: model, dataset, training script
-- configs/: default training/data config
-- requirements.txt: libraries to install
+- `dataset/`: your images organized by person
+  - `dataset/person_name_1/*.jpg|png|jpeg`
+  - `dataset/person_name_2/*.jpg|png|jpeg`
+- `scripts/`
+  - `generate_embeddings.py`: embedding pipeline (OpenCV DNN + MobileNetV2)
+  - `detector/`
+    - `deploy.prototxt`
+    - `res10_300x300_ssd_iter_140000.caffemodel`
+- `artifacts/`: outputs saved here
+  - `face_embeddings.json`
+  - `feature_extractor.h5`
+- `web_model/`: TensorFlow.js converted model output (`model.json` + shards)
+- `requirements.txt`: libraries to install
+- `configs/`, `src/`, `tests/`: existing project folders (unchanged)
 
-How to train (example):
+### Where to place files
 
-1. Prepare dataset in `./data` with one subfolder per person.
-2. Install dependencies (prefer a virtual env):
-   pip install -r requirements.txt
-3. Train:
-   python -m src.train --config configs/default.yaml
+- Put your dataset images under `dataset/` with one subfolder per person:
+  - `dataset/Alice/image01.jpg`, `dataset/Alice/image02.png`, ...
+  - `dataset/Bob/img1.jpg`, `dataset/Bob/img2.jpg`, ...
+- Download the OpenCV DNN face detector files and place them in `scripts/detector/`:
+  - `scripts/detector/deploy.prototxt`
+  - `scripts/detector/res10_300x300_ssd_iter_140000.caffemodel`
 
-Outputs:
+### Setup
 
-- checkpoints/best.pth: saved model checkpoint (state_dict + config)
+```bash
+python -m venv .venv
+.\.venv\Scripts\activate  # Windows
+pip install --upgrade pip
+pip install -r requirements.txt
+```
 
-Notes:
+### Generate embeddings and save feature extractor
 
-- This repository only contains model-related code. Integrate the checkpoint into your application elsewhere for inference.
+```bash
+python scripts/generate_embeddings.py \
+  --dataset ./dataset \
+  --detector_dir ./scripts/detector \
+  --embeddings_out ./artifacts/face_embeddings.json \
+  --model_out ./artifacts/feature_extractor.h5 \
+  --confidence 0.5
+```
+
+Outputs will be in `artifacts/`:
+- `face_embeddings.json`: `{ person_name: [[1280 floats], ...], ... }`
+- `feature_extractor.h5`: Keras MobileNetV2 feature extractor
+
+### Convert the Keras model to TensorFlow.js format
+
+```bash
+tensorflowjs_converter --input_format=keras --output_format=tfjs_layers_model artifacts/feature_extractor.h5 web_model/
+```
+
+This produces `web_model/model.json` and weight shards, ready to load in TensorFlow.js.
