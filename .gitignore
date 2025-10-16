@@ -3,3 +3,4 @@ context.txt
 .venv
 *.DS_Store
 test
+*/node_modules/

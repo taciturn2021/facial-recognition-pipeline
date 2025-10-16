@@ -1,0 +1,19 @@
+{
+  "name": "facial-recognition-web-model-test",
+  "version": "1.0.0",
+  "description": "Testing tools for TensorFlow.js facial recognition model",
+  "main": "test_web_model_node.js",
+  "scripts": {
+    "test": "node test_web_model_node.js",
+    "serve": "cd .. && python -m http.server 8000"
+  },
+  "keywords": [
+    "tensorflow",
+    "facial-recognition",
+    "mobilenet",
+    "testing"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {}
+}

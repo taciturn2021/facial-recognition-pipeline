@@ -15,8 +15,9 @@ Facial Recognition Embedding Generator for Attendance System
   - `face_embeddings.json`
   - `feature_extractor.h5`
 - `web_model/`: TensorFlow.js converted model output (`model.json` + shards)
+- `tests/`: web model testing files (Node.js & browser tests)
+- `docs/`: all documentation and guides
 - `requirements.txt`: libraries to install
-- `configs/`, `src/`, `tests/`: existing project folders (unchanged)
 
 ### Where to place files
 
