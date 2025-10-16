@@ -36,6 +36,28 @@ pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
+### Extract frames from videos (Optional but Recommended)
+
+If you have videos instead of individual images, extract high-quality frames first:
+
+```bash
+python scripts/extract_frames_from_videos.py \
+  --dataset ./dataset \
+  --interval 10 \
+  --blur_threshold 100 \
+  --similarity_threshold 0.95 \
+  --max_frames 50
+```
+
+This will:
+- Find all videos in dataset person folders
+- Extract frames at regular intervals (every 10th frame)
+- Filter out blurry frames
+- Remove duplicate/similar frames
+- Save 20-50 high-quality frames per video
+
+**Recording tips:** Use 1080p @ 30 FPS, 10-20 second videos. See `VIDEO_RECORDING_GUIDE.md` for detailed instructions.
+
 ### Generate embeddings and save feature extractor
 
 ```bash

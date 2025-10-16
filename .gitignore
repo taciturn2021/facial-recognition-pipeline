@@ -2,3 +2,4 @@ dataset/*/*
 context.txt
 .venv
 *.DS_Store
+test
