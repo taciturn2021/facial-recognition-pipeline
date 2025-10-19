@@ -4,3 +4,4 @@ context.txt
 *.DS_Store
 test
 */node_modules/
+server
