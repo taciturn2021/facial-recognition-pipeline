@@ -22,8 +22,8 @@ Facial Recognition Embedding Generator for Attendance System
 ### Where to place files
 
 - Put your dataset images under `dataset/` with one subfolder per person:
-  - `dataset/Alice/image01.jpg`, `dataset/Alice/image02.png`, ...
-  - `dataset/Bob/img1.jpg`, `dataset/Bob/img2.jpg`, ...
+  - `dataset/Abdullah/image01.jpg`, `dataset/Abdullah/image02.png`, ...
+  - `dataset/Abdul Muizz/img1.jpg`, `dataset/Abdul Muizz/img2.jpg`, ...
 - Download the OpenCV DNN face detector files and place them in `scripts/detector/`:
   - `scripts/detector/deploy.prototxt`
   - `scripts/detector/res10_300x300_ssd_iter_140000.caffemodel`
@@ -57,7 +57,7 @@ This will:
 - Remove duplicate/similar frames
 - Save 20-50 high-quality frames per video
 
-**Recording tips:** Use 1080p @ 30 FPS, 10-20 second videos. See `VIDEO_RECORDING_GUIDE.md` for detailed instructions.
+**Recording tips:** Use 1080p @ 30 FPS, 10-20 second videos.
 
 ### Generate embeddings and save feature extractor
 
@@ -73,14 +73,6 @@ python scripts/generate_embeddings.py \
 Outputs will be in `artifacts/`:
 - `face_embeddings.json`: `{ person_name: [[1280 floats], ...], ... }`
 - `feature_extractor.h5`: Keras MobileNetV2 feature extractor
-
-### Convert the Keras model to TensorFlow.js format
-
-```bash
-tensorflowjs_converter --input_format=keras --output_format=tfjs_layers_model artifacts/feature_extractor.h5 web_model/
-```
-
-This produces `web_model/model.json` and weight shards, ready to load in TensorFlow.js.
 
 ### Test the model (single image or webcam)
 

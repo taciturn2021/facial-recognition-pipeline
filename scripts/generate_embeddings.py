@@ -5,7 +5,7 @@ Outputs:
 - face_embeddings.json: mapping of person name -> list of embedding vectors
 - feature_extractor.h5: Keras model file of the MobileNetV2 feature extractor
 
-Usage (typical):
+Usage:
   python scripts/generate_embeddings.py \
     --dataset ./dataset \
     --detector_dir ./scripts/detector \
